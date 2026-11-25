@@ -52,3 +52,4 @@ _posts/2026-11-15-how-to-use-chatgpt-with-falowen-to-learn-german.md
 _posts/2026-11-17-german-a2-perfekt-vs-praeteritum-made-simple.md
 _posts/2026-11-20-how-to-study-german-effectively-with-a-workbook.md
 _posts/2026-11-21-meet-dr-ruth-ndekiro-shao-swahili-teacher-falowen.md
+_posts/2026-11-24-goethe-style-speaking-practice-five-mistakes-to-avoid.md
