@@ -1,5 +1,4 @@
-{% assign journal_feature = site.posts | where_exp: "p", "p.path contains '2025-10-25-german-sentence-structure-verb-second'" | first %}
-{% if journal_feature == nil %}{% assign journal_feature = site.posts.first %}{% endif %}
+{% assign journal_feature = site.posts | where: 'url', '/german-sentence-structure-verb-second/' | first %}
 <section class="journal-library" data-journal-library data-home="{{ include.home }}" data-index="{{ '/search.json' | relative_url }}">
   <div class="journal-intro">
     <div><span class="journal-kicker">The Falowen learning journal</span>

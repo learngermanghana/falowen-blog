@@ -99,3 +99,14 @@
 @media(max-width:960px){.journal-nav{flex-wrap:wrap;gap:12px}.journal-nav-links{order:3;width:100%;justify-content:center;gap:20px}.journal-post-page .post-layout.journal-reading{grid-template-columns:minmax(0,1fr) minmax(180px,230px)!important}.journal-post-page .journal-toc-column{grid-column:1;grid-row:1;position:static;max-height:none}.journal-post-page .post-reading-column{grid-column:1;grid-row:2}.journal-post-page .post-aside{grid-column:2;grid-row:1 / span 2}}
 @media(max-width:760px){.journal-site .page-content>.wrap,.journal-nav{padding-left:20px!important;padding-right:20px!important}.journal-intro{display:block}.journal-search{margin-top:18px;min-width:0}.journal-site .journal-feature{grid-template-columns:1fr}.journal-feature-art{min-height:235px}.journal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journal-post-page .post-layout.journal-reading{grid-template-columns:minmax(0,1fr)!important}.journal-post-page .post-aside{grid-column:1;grid-row:3;position:static!important}.journal-library{padding-top:27px}.journal-post-page .post-hero.post-hero-new{padding-top:27px!important}}
 @media(max-width:480px){.journal-grid{grid-template-columns:1fr}.journal-bottom{flex-direction:column;align-items:flex-start;padding:22px}.journal-site .journal-brand{font-size:21px}.journal-nav-actions{gap:5px}.journal-nav-actions .journal-button{font-size:11px!important;padding:9px!important}.journal-nav-links{gap:15px;font-size:12px}.journal-word span{padding:10px 12px}.journal-filters{gap:6px}.journal-site .journal-filter{padding:7px 10px}.journal-post-page .post-content{font-size:16px!important}}
+
+/* Neutralize remaining legacy reading accents without changing article markup. */
+.journal-post-page .post-layout.journal-reading{margin-top:0!important}
+.journal-post-page .post-content p,.journal-post-page .post-content li,.journal-post-page .post-content td,.journal-post-page .post-content th,.journal-post-page .post-content strong,.journal-post-page .post-content b,.journal-post-page .post-content h4,.journal-post-page .post-content blockquote p{color:var(--j-ink)!important}
+.journal-post-page .post-content h2{padding:0!important}
+.journal-post-page .post-content h2:before{display:none!important}
+.journal-post-page .post-content table,.journal-post-page .post-content th{background:var(--j-surface)!important;border-color:var(--j-line)!important}
+.journal-post-page .post-content td{border-color:var(--j-line)!important}
+.journal-post-page .post-content details p{margin:12px 0 0!important}
+.journal-post-page .post-content .journal-exercise{border:1px solid var(--j-line);border-left:4px solid var(--j-green);border-radius:6px;padding:18px;background:var(--j-soft);margin:20px 0}
+.journal-post-page .post-content .journal-exercise details{background:var(--j-surface)!important;border-left:0!important;margin:12px 0 0!important;padding:12px!important}

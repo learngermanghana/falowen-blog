@@ -1,5 +1,5 @@
 {% assign p = include.post %}
-{% assign card_metadata = p.title | append: ' ' | append: p.categories | append: ' ' | append: p.tags | append: ' ' | append: p.excerpt | strip_html | downcase %}
+{% assign card_metadata = p.categories | join: ' ' %}{% assign card_tags = p.tags | join: ' ' %}{% assign card_metadata = p.title | append: ' ' | append: card_metadata | append: ' ' | append: card_tags | append: ' ' | append: p.excerpt | strip_html | downcase %}
 {% assign art_type = 'general' %}{% assign art_label = 'LEARNING GUIDE' %}{% assign art_word = 'Lernen.' %}
 {% if card_metadata contains 'swahili' %}{% assign art_type = 'swahili' %}{% assign art_label = 'KISWAHILI' %}{% assign art_word = 'Habari!' %}
 {% elsif card_metadata contains 'exam' or card_metadata contains 'prüfung' or card_metadata contains 'goethe' %}{% assign art_type = 'exam' %}{% assign art_label = 'EXAM GUIDE' %}{% assign art_word = 'Üben!' %}

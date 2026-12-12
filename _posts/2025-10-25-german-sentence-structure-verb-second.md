@@ -14,7 +14,7 @@ seo:
 ---
 
 ## Why sentence structure matters
-German sentences follow a predictable rhythm: **the verb always comes second in main clauses.**  
+German sentences follow a predictable rhythm: **the finite verb normally comes second in declarative main clauses.**  
 Once you understand that pattern, you can build almost any sentence correctly—no matter how long it gets.
 
 Below are five simple rules that explain this structure clearly.
@@ -22,14 +22,14 @@ Below are five simple rules that explain this structure clearly.
 ---
 
 ## 1) The verb always takes the second position
-This is the foundation of all German main clauses.  
+This is the foundation of German declarative main clauses.  
 Whatever comes first—subject, time, place, or object—the **finite verb** (the one that changes form) must stay in position two.
 
 **Examples**
 - *Ich lerne Deutsch.* → Subject first, verb second.  
 - *Heute lerne ich Deutsch.* → Time first, verb still second.
 
-**Common mistake:** putting two words before the verb.  
+**Common mistake:** placing two separate sentence elements before the verb.  
 ✗ *Heute ich lerne Deutsch.*  
 ✓ *Heute lerne ich Deutsch.*
 
@@ -53,7 +53,7 @@ Other verb parts go to the **end** of the clause.
 
 **Examples**
 - *Ich habe Deutsch gelernt.*  
-- *Morgen habe ich Deutsch gelernt.*  
+- *Gestern habe ich Deutsch gelernt.*  
 - *Ich möchte in Deutschland arbeiten.*
 
 **Key point:** *habe* and *möchte* are second; *gelernt* and *arbeiten* move to the end.
@@ -98,6 +98,17 @@ When asking yes/no questions or giving commands, the verb jumps to the first pos
 | Imperative (command) | Verb first | *Lern Deutsch!* |
 
 ---
+
+## Try it yourself
+
+<div class="journal-exercise">
+  <p><strong>Rewrite the sentence starting with Am Montag:</strong></p>
+  <p>Ich arbeite am Montag.</p>
+  <details>
+    <summary>Show answer</summary>
+    <p><strong>Am Montag arbeite ich.</strong> The time phrase occupies the first position, and the finite verb <em>arbeite</em> occupies the second.</p>
+  </details>
+</div>
 
 ## How to practice this in Falowen
 The **Sentence Trainer** inside Falowen helps you build these patterns step by step.
