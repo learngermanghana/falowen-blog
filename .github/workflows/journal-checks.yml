@@ -1,0 +1,27 @@
+name: Journal build checks
+on:
+  pull_request:
+    paths:
+      - '_layouts/**'
+      - '_includes/**'
+      - '_posts/**'
+      - 'assets/**'
+      - '_config.yml'
+      - 'tests/test_journal_build.py'
+      - '.github/workflows/journal-checks.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+      - run: node --check assets/js/journal-library.js
+      - run: python3 tests/test_journal_build.py
