@@ -1,0 +1,18 @@
+{% assign p = include.post %}
+{% assign card_metadata = p.categories | join: ' ' %}{% assign card_tags = p.tags | join: ' ' %}{% assign card_metadata = p.title | append: ' ' | append: card_metadata | append: ' ' | append: card_tags | append: ' ' | append: p.excerpt | strip_html | downcase %}
+{% assign art_type = 'general' %}{% assign art_label = 'LEARNING GUIDE' %}{% assign art_word = 'Lernen.' %}
+{% if card_metadata contains 'swahili' %}{% assign art_type = 'swahili' %}{% assign art_label = 'KISWAHILI' %}{% assign art_word = 'Habari!' %}
+{% elsif card_metadata contains 'exam' or card_metadata contains 'prüfung' or card_metadata contains 'goethe' %}{% assign art_type = 'exam' %}{% assign art_label = 'EXAM GUIDE' %}{% assign art_word = 'Üben!' %}
+{% elsif card_metadata contains 'grammar' or card_metadata contains 'grammatik' or card_metadata contains 'dativ' or card_metadata contains 'accusative' %}{% assign art_type = 'grammar' %}{% assign art_label = 'GRAMMAR' %}{% assign art_word = 'den · dem' %}
+{% elsif card_metadata contains 'vocabulary' or card_metadata contains 'wortschatz' %}{% assign art_type = 'vocab' %}{% assign art_label = 'VOCABULARY' %}{% assign art_word = 'Wörter.' %}
+{% endif %}
+<article class="journal-card" data-article-card data-metadata="{{ card_metadata | escape }}" data-language="{% if art_type == 'swahili' %}kiswahili{% elsif card_metadata contains 'french' or card_metadata contains 'français' %}other{% else %}german{% endif %}">
+  <a href="{{ p.url | relative_url }}">
+    <div class="journal-thumb journal-thumb-{{ art_type }}" aria-hidden="true"><span class="journal-thumb-label">{{ art_label }}</span><span class="journal-thumb-word">{{ art_word }}</span></div>
+    <div class="journal-card-body">
+      <div class="journal-kicker">{% if art_type == 'swahili' %}Kiswahili{% else %}{{ p.categories | first | default: 'Learning' | escape }}{% endif %} · <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%b %-d, %Y' }}</time></div>
+      <h3>{{ p.title | escape }}</h3>
+      <p>{{ p.excerpt | strip_html | truncate: 125 | escape }}</p>
+    </div>
+  </a>
+</article>

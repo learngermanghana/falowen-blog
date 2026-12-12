@@ -1,14 +1,15 @@
 {% assign headings = content | split: '<h2' %}
-{% if headings.size > 2 %}
-<nav class="article-toc" aria-label="In this article">
-  <span class="eyebrow">In this article</span>
+{% if headings.size > 1 %}
+<nav class="article-toc" aria-label="In this lesson">
+  <span class="journal-kicker">In this lesson</span>
   <ol>
-    {% for heading in headings offset:1 limit:7 %}
+    {% for heading in headings offset:1 %}
       {% assign title_part = heading | split: '</h2>' | first %}
       {% assign clean_title = title_part | split: '>' | last | strip_html | strip %}
       {% if clean_title != '' %}
         {% assign anchor = clean_title | slugify %}
-        <li><a href="#{{ anchor }}">{{ clean_title }}</a></li>
+        {% if title_part contains 'id="' %}{% assign anchor = title_part | split: 'id="' | last | split: '"' | first %}{% endif %}
+        <li><a href="#{{ anchor | escape }}">{{ clean_title | escape }}</a></li>
       {% endif %}
     {% endfor %}
   </ol>

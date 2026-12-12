@@ -1,0 +1,51 @@
+{% assign journal_feature = site.posts | where: 'url', '/german-sentence-structure-verb-second/' | first %}
+<section class="journal-library" data-journal-library data-home="{{ include.home }}" data-index="{{ '/search.json' | relative_url }}">
+  <div class="journal-intro">
+    <div><span class="journal-kicker">The Falowen learning journal</span>
+      <h1>{% if include.home %}Make language part of your life.{% else %}Explore the lesson library.{% endif %}</h1>
+      <p>Practical grammar, vocabulary, exam guides and ideas for better learning.</p>
+    </div>
+    <form class="journal-search" role="search" action="{{ '/blogs/' | relative_url }}" method="get">
+      <label class="journal-visually-hidden" for="article-library-search">Search lessons and guides</label>
+      <span aria-hidden="true">⌕</span><input id="article-library-search" name="q" type="search" placeholder="Search lessons and guides…" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+  <div class="journal-filters" aria-label="Filter lessons">
+    {% assign filter_keys = 'all,german,kiswahili,grammar,vocabulary,exam,beginner,advanced' | split: ',' %}
+    {% assign filter_names = 'All topics,German,Kiswahili,Grammar,Vocabulary,Exam prep,A1–A2,B1–C2' | split: ',' %}
+    {% for key in filter_keys %}
+      <a class="journal-filter" data-journal-filter="{{ key }}" href="{{ '/blogs/' | relative_url }}?topic={{ key }}" {% if forloop.first %}aria-current="true"{% endif %}>{{ filter_names[forloop.index0] }}</a>
+    {% endfor %}
+  </div>
+  {% if include.home and journal_feature %}
+  <a class="journal-feature" href="{{ journal_feature.url | relative_url }}">
+    <div class="journal-feature-art" aria-hidden="true">
+      <span class="journal-art-label">THE GRAMMAR SERIES / 01</span>
+      <div class="journal-word"><span>Ich</span><span class="journal-word-em">lerne</span><span>Deutsch.</span></div>
+      <div class="journal-word journal-word-second"><span>Heute</span><span class="journal-word-em">lerne</span><span>ich.</span></div>
+      <span class="journal-art-foot">ONE RULE. MANY POSSIBILITIES.</span>
+    </div>
+    <div class="journal-feature-copy">
+      <span class="journal-kicker">Featured lesson / German grammar</span>
+      <h2>{{ journal_feature.title | escape }}</h2>
+      <p>{{ journal_feature.excerpt | strip_html | truncate: 200 | escape }}</p>
+      <div class="journal-by">{{ journal_feature.author | default: 'Falowen learning team' | escape }} · {{ journal_feature.date | date: '%b %-d, %Y' }}</div>
+      <span class="journal-read">Read the lesson →</span>
+    </div>
+  </a>
+  {% endif %}
+  <section id="all-articles" class="journal-lessons">
+    <div class="journal-section-head"><div><span class="journal-kicker">Keep learning</span><h2>{% if include.home %}Explore more lessons{% else %}All lessons{% endif %}</h2></div>{% if include.home %}<a href="{{ '/blogs/' | relative_url }}">All articles →</a>{% endif %}</div>
+    <p id="article-search-status" class="journal-search-status" aria-live="polite">{{ site.posts.size }} free articles</p>
+    <div class="journal-grid" id="article-library-grid">
+      {% for post in site.posts %}
+        {% include journal-card.html post=post %}
+      {% endfor %}
+    </div>
+    <p id="article-no-results" class="journal-empty" hidden>No matching articles. Try another keyword or topic.</p>
+    <div class="journal-more"><button type="button" data-journal-more hidden>Show more lessons</button></div>
+  </section>
+  <section class="journal-bottom"><div><h2>Ready to go beyond articles?</h2><p>Learn with structured lessons, speaking practice and teacher support.</p></div><a class="journal-button" href="https://www.falowen.app/classes">Find a class →</a></section>
+</section>
+<script src="{{ '/assets/js/journal-library.js' | relative_url }}" defer></script>

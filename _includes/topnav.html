@@ -1,42 +1,10 @@
-<div class="wrap topnav-container">
-  <a class="topnav-brand" href="{{ '/' | relative_url }}" aria-label="Falowen Blog home">
-    <span class="brand-mark">F</span>
-    <span class="brand-copy">
-      <strong>Falowen</strong>
-      <small>German Blog</small>
-    </span>
-  </a>
-
-  <button class="topnav-toggle" aria-expanded="false" aria-label="Open menu">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
-
-  <nav class="topnav" aria-label="Main navigation">
-    <ul class="topnav-list">
-      <li class="{% if page.url == '/blogs/' %}active{% endif %}"><a href="{{ '/blogs/' | relative_url }}">All Blog Posts</a></li>
-      <li><a href="{{ '/blogs/?q=grammar' | relative_url }}">Grammar</a></li>
-      <li><a href="https://music.falowen.app">Music</a></li>
-      <li><a href="https://exams.falowen.app">Exams</a></li>
-      <li><a href="https://www.falowen.app/books">Books</a></li>
-      <li><a href="https://www.falowen.app/classes" target="_blank" rel="noopener">Classes</a></li>
-      <li><a class="nav-cta" href="https://www.falowen.app" target="_blank" rel="noopener">Start Learning</a></li>
-      <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">☾</button></li>
-    </ul>
+<div class="journal-nav">
+  <a class="journal-brand" href="{{ '/' | relative_url }}" aria-label="Falowen Journal home"><strong>falowen.</strong> journal<small>The language learning resource</small></a>
+  <nav class="journal-nav-links" aria-label="Main navigation">
+    <a href="{{ '/blogs/' | relative_url }}">All lessons</a>
+    <a href="{{ '/blogs/?topic=grammar' | relative_url }}">Grammar</a>
+    <a href="{{ '/blogs/?topic=exam' | relative_url }}">Exam prep</a>
+    <a href="https://www.falowen.app/classes">Live classes</a>
   </nav>
+  <div class="journal-nav-actions"><button id="theme-toggle" class="journal-theme" type="button" aria-label="Switch theme">☾</button><a class="journal-button" href="https://www.falowen.app/">Explore Falowen <span aria-hidden="true">↗</span></a></div>
 </div>
-
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    var toggle = document.querySelector('.topnav-toggle');
-    var list = document.querySelector('.topnav-list');
-    if (toggle && list) {
-      toggle.addEventListener('click', function() {
-        var expanded = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', (!expanded).toString());
-        list.classList.toggle('open');
-      });
-    }
-  });
-</script>
