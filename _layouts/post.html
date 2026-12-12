@@ -4,7 +4,7 @@ layout: default
 
 <article class="post h-entry py-8 md:py-12" itemscope itemtype="http://schema.org/BlogPosting">
   {% assign is_swahili_post = false %}
-  {% if page.categories contains 'Swahili' %}
+  {% if page.categories contains 'Swahili' or page.categories contains 'Kiswahili' %}
     {% assign is_swahili_post = true %}
   {% endif %}
   {% assign post_image = page.image %}
@@ -19,9 +19,9 @@ layout: default
   <header class="post-hero post-hero-new">
     <div class="post-hero-copy">
       <div class="post-breadcrumb">
-        <a href="{{ '/blogs/' | relative_url }}">Falowen Blog</a>
+        <a href="{{ '/blogs/' | relative_url }}">← All lessons</a>
         <span>/</span>
-        {% if page.categories and page.categories.size > 0 %}<span>{{ page.categories[0] }}</span>{% else %}<span>German lesson</span>{% endif %}
+        {% if page.categories and page.categories.size > 0 %}<span>{{ page.categories[0] }}</span>{% else %}<span>{% if is_swahili_post %}Kiswahili lesson{% else %}German lesson{% endif %}</span>{% endif %}
       </div>
 
       {% if page.categories and page.categories.size > 0 %}
@@ -46,7 +46,8 @@ layout: default
     </figure>
   </header>
 
-  <div class="post-layout">
+  <div class="post-layout journal-reading">
+    <aside class="journal-toc-column">{% include article-toc.html %}</aside>
     <aside class="post-aside">
       <div class="aside-card">
         <span class="eyebrow">Learning support</span>
@@ -59,11 +60,9 @@ layout: default
           <a class="btn-primary" href="https://www.falowen.app/classes" target="_blank" rel="noopener">View classes</a>
         {% endif %}
       </div>
-      {% include article-toc.html %}
     </aside>
 
     <div class="post-reading-column">
-      {% include article-toc.html %}
       <div class="post-content e-content" itemprop="articleBody">
         {{ content }}
       </div>
@@ -96,7 +95,6 @@ layout: default
         {% include author-box.html %}
         {% include youtube-subscribe.html %}
       {% endif %}
-      {% include cta.html %}
       {% include share.html %}
 
       <nav class="post-nav">

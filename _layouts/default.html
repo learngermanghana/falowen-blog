@@ -15,8 +15,9 @@
     <link rel="stylesheet" href="{{ '/assets/css/about-page.css' | relative_url }}?v=20260524a">
     <link rel="stylesheet" href="{{ '/assets/css/falowen-editorial-2026.css' | relative_url }}?v=3">
     <link rel="stylesheet" href="{{ '/assets/css/blog-refresh-2026.css' | relative_url }}?v=1">
+    <link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}?v=1">
 </head>
-  <body class="min-h-screen overflow-x-hidden antialiased">
+  <body class="journal-site {% if page.layout == 'post' %}journal-post-page{% endif %} {% if page.layout == 'home' or page.layout == 'archive' %}journal-library-page{% endif %} min-h-screen overflow-x-hidden antialiased">
     <div class="site-bg" aria-hidden="true"></div>
     {% include header.html %}
     <main class="page-content">
