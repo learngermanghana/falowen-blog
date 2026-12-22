@@ -46,6 +46,8 @@ class JournalBuild(unittest.TestCase):
         self.assertEqual([(a["data-language"], a["data-topic"]) for a in updates], [("kiswahili", "general")])
         tense = [a for a in cards if "german a2: perfekt vs praeteritum made simple" in a.get("data-metadata", "")]
         self.assertEqual([a["data-topic"] for a in tense], ["grammar"])
+        examples = [a for a in cards if "mit, bei and zu explained with examples" in a.get("data-metadata", "")]
+        self.assertEqual([a["data-topic"] for a in examples], ["grammar"])
         post = Document(SITE / "german-a2-perfekt-vs-praeteritum-made-simple/index.html")
         hero = post.with_class("post-img")
         self.assertEqual(len(hero), 1)

@@ -2,6 +2,7 @@
 {% assign card_metadata = p.categories | join: ' ' %}{% assign card_tags = p.tags | join: ' ' %}{% assign card_metadata = p.title | append: ' ' | append: card_metadata | append: ' ' | append: card_tags | append: ' ' | append: p.excerpt | strip_html | downcase %}
 {% assign card_category = p.categories | join: ' ' | downcase %}
 {% assign card_subject = p.title | append: ' ' | append: card_category | downcase %}
+{% assign subject_words = card_subject | replace: '-', ' ' | replace: ':', ' ' | replace: ',', ' ' | replace: '.', ' ' | replace: '(', ' ' | replace: ')', ' ' | split: ' ' %}
 {% assign card_language = 'german' %}
 {% if card_subject contains 'swahili' or card_subject contains 'kiswahili' %}{% assign card_language = 'kiswahili' %}
 {% elsif card_subject contains 'french' or card_subject contains 'français' %}{% assign card_language = 'other' %}
@@ -9,7 +10,7 @@
 {% assign card_kind = 'general' %}
 {% if card_category contains 'updates' or card_category contains 'german classes' or card_category contains 'german books' or card_category contains 'german music' %}
   {% assign card_kind = 'general' %}
-{% elsif card_subject contains 'exam' or card_subject contains 'prüfung' or card_subject contains 'goethe' or card_subject contains 'telc' %}
+{% elsif subject_words contains 'exam' or subject_words contains 'exams' or subject_words contains 'prüfung' or subject_words contains 'prüfungen' or subject_words contains 'goethe' or subject_words contains 'telc' %}
   {% assign card_kind = 'exam' %}
 {% elsif card_subject contains 'grammar' or card_subject contains 'grammatik' or card_subject contains 'dativ' or card_subject contains 'accusative' or card_subject contains 'akkusativ' or card_subject contains 'word order' or card_subject contains 'sentence structure' or card_subject contains 'connector' or card_subject contains 'konnektor' %}
   {% assign card_kind = 'grammar' %}
