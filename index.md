@@ -1,5 +1,5 @@
 ---
 layout: home
-title: Falowen German Blog
+title: Learn German and Kiswahili
 permalink: /
 ---

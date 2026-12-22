@@ -11,6 +11,13 @@
       <button type="submit">Search</button>
     </form>
   </div>
+  {% if include.home %}
+  <nav class="journal-start" aria-label="Choose what to learn">
+    <a href="{{ '/blogs/?topic=german' | relative_url }}"><span>01 · DEUTSCH</span><strong>Learn German</strong><small>Grammar, vocabulary and everyday phrases</small></a>
+    <a href="{{ '/blogs/?topic=kiswahili' | relative_url }}"><span>02 · KISWAHILI</span><strong>Learn Kiswahili</strong><small>Start with beginner guides and course resources</small></a>
+    <a href="{{ '/blogs/?topic=exam' | relative_url }}"><span>03 · EXAM PREP</span><strong>Prepare for an exam</strong><small>Practice guides for Goethe-style German exams</small></a>
+  </nav>
+  {% endif %}
   <div class="journal-filters" aria-label="Filter lessons">
     {% assign filter_keys = 'all,german,kiswahili,grammar,vocabulary,exam,beginner,advanced' | split: ',' %}
     {% assign filter_names = 'All topics,German,Kiswahili,Grammar,Vocabulary,Exam prep,A1–A2,B1–C2' | split: ',' %}

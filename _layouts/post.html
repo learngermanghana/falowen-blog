@@ -7,14 +7,8 @@ layout: default
   {% if page.categories contains 'Swahili' or page.categories contains 'Kiswahili' %}
     {% assign is_swahili_post = true %}
   {% endif %}
-  {% assign post_image = page.image %}
-  {% if post_image == nil or post_image == '' or post_image contains 'source.unsplash.com' or post_image contains 'unsplash.com/s/photos' %}
-      {% assign cover_title_size = page.title | size %}
-      {% assign cover_date_number = page.date | date: "%j" | plus: 0 %}
-      {% assign cover_index = cover_title_size | plus: cover_date_number | modulo: site.data.blog_cover_catalogue.size %}
-      {% assign cover_url = site.data.blog_cover_catalogue[cover_index] | relative_url %}
-    {% assign post_image = cover_url %}
-  {% endif %}
+  {% capture post_image %}{% include journal-cover.html post=page %}{% endcapture %}
+  {% assign post_image = post_image | strip %}
 
   <header class="post-hero post-hero-new">
     <div class="post-hero-copy">
@@ -41,9 +35,11 @@ layout: default
       </div>
     </div>
 
+    {% if post_image != empty %}
     <figure class="post-figure post-figure-new">
       <img src="{{ post_image }}" alt="{{ page.image_alt | default: page.title | escape }}" width="1200" height="700" loading="eager" class="post-img">
     </figure>
+    {% endif %}
   </header>
 
   <div class="post-layout journal-reading">

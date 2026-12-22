@@ -1,18 +1,44 @@
 {% assign p = include.post %}
 {% assign card_metadata = p.categories | join: ' ' %}{% assign card_tags = p.tags | join: ' ' %}{% assign card_metadata = p.title | append: ' ' | append: card_metadata | append: ' ' | append: card_tags | append: ' ' | append: p.excerpt | strip_html | downcase %}
-{% assign art_type = 'general' %}{% assign art_label = 'LEARNING GUIDE' %}{% assign art_word = 'Lernen.' %}
-{% if card_metadata contains 'swahili' %}{% assign art_type = 'swahili' %}{% assign art_label = 'KISWAHILI' %}{% assign art_word = 'Habari!' %}
-{% elsif card_metadata contains 'exam' or card_metadata contains 'prüfung' or card_metadata contains 'goethe' %}{% assign art_type = 'exam' %}{% assign art_label = 'EXAM GUIDE' %}{% assign art_word = 'Üben!' %}
-{% elsif card_metadata contains 'grammar' or card_metadata contains 'grammatik' or card_metadata contains 'dativ' or card_metadata contains 'accusative' %}{% assign art_type = 'grammar' %}{% assign art_label = 'GRAMMAR' %}{% assign art_word = 'den · dem' %}
-{% elsif card_metadata contains 'vocabulary' or card_metadata contains 'wortschatz' %}{% assign art_type = 'vocab' %}{% assign art_label = 'VOCABULARY' %}{% assign art_word = 'Wörter.' %}
+{% assign card_category = p.categories | join: ' ' | downcase %}
+{% assign card_subject = p.title | append: ' ' | append: card_category | downcase %}
+{% assign card_language = 'german' %}
+{% if card_subject contains 'swahili' or card_subject contains 'kiswahili' %}{% assign card_language = 'kiswahili' %}
+{% elsif card_subject contains 'french' or card_subject contains 'français' %}{% assign card_language = 'other' %}
 {% endif %}
-<article class="journal-card" data-article-card data-metadata="{{ card_metadata | escape }}" data-language="{% if art_type == 'swahili' %}kiswahili{% elsif card_metadata contains 'french' or card_metadata contains 'français' %}other{% else %}german{% endif %}">
+{% assign card_kind = 'general' %}
+{% if card_category contains 'updates' or card_category contains 'german classes' or card_category contains 'german books' or card_category contains 'german music' %}
+  {% assign card_kind = 'general' %}
+{% elsif card_subject contains 'exam' or card_subject contains 'prüfung' or card_subject contains 'goethe' or card_subject contains 'telc' %}
+  {% assign card_kind = 'exam' %}
+{% elsif card_subject contains 'grammar' or card_subject contains 'grammatik' or card_subject contains 'dativ' or card_subject contains 'accusative' or card_subject contains 'akkusativ' or card_subject contains 'word order' or card_subject contains 'sentence structure' or card_subject contains 'connector' or card_subject contains 'konnektor' %}
+  {% assign card_kind = 'grammar' %}
+{% elsif card_subject contains 'vocab' or card_subject contains 'wortschatz' or card_subject contains 'greeting' or card_subject contains 'vokabel' %}
+  {% assign card_kind = 'vocabulary' %}
+{% endif %}
+{% assign art_type = card_kind %}{% assign art_label = 'LEARNING GUIDE' %}{% assign art_word = 'Lernen.' %}
+{% case card_kind %}
+{% when 'exam' %}{% assign art_label = 'EXAM GUIDE' %}{% assign art_word = 'Üben!' %}
+{% when 'grammar' %}{% assign art_label = 'GRAMMAR' %}{% assign art_word = 'den · dem' %}
+{% when 'vocabulary' %}{% assign art_type = 'vocab' %}{% assign art_label = 'VOCABULARY' %}{% assign art_word = 'Wörter.' %}
+{% endcase %}
+{% if card_language == 'kiswahili' %}{% assign art_type = 'swahili' %}{% assign art_label = 'KISWAHILI' %}{% assign art_word = 'Habari!' %}{% endif %}
+{% assign card_summary = p.excerpt | strip_html | normalize_whitespace %}
+{% assign title_size = p.title | size %}
+{% assign title_key = p.title | downcase %}
+{% assign summary_opening = card_summary | slice: 0, title_size | downcase %}
+{% if card_summary == empty or summary_opening == title_key %}
+  {% assign card_summary = p.content | markdownify | split: '<p>' | slice: 1 | first | split: '</p>' | first | strip_html | normalize_whitespace %}
+  {% assign summary_opening = card_summary | slice: 0, title_size | downcase %}
+  {% if summary_opening == title_key %}{% assign card_summary = '' %}{% endif %}
+{% endif %}
+<article class="journal-card" data-article-card data-metadata="{{ card_metadata | escape }}" data-language="{{ card_language }}" data-topic="{{ card_kind }}">
   <a href="{{ p.url | relative_url }}">
     <div class="journal-thumb journal-thumb-{{ art_type }}" aria-hidden="true"><span class="journal-thumb-label">{{ art_label }}</span><span class="journal-thumb-word">{{ art_word }}</span></div>
     <div class="journal-card-body">
       <div class="journal-kicker">{% if art_type == 'swahili' %}Kiswahili{% else %}{{ p.categories | first | default: 'Learning' | escape }}{% endif %} · <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%b %-d, %Y' }}</time></div>
       <h3>{{ p.title | escape }}</h3>
-      <p>{{ p.excerpt | strip_html | truncate: 125 | escape }}</p>
+      {% if card_summary != empty %}<p>{{ card_summary | truncate: 125 | escape }}</p>{% endif %}
     </div>
   </a>
 </article>

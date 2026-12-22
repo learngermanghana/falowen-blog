@@ -25,7 +25,9 @@
       {% for post in related_posts %}
         <article class="related-card">
           <a href="{{ post.url | relative_url }}">
-            {% if post.image %}<img src="{{ post.image }}" alt="{{ post.title | escape }}" loading="lazy">{% endif %}
+            {% capture related_cover %}{% include journal-cover.html post=post %}{% endcapture %}
+            {% assign related_cover = related_cover | strip %}
+            {% if related_cover != empty %}<img src="{{ related_cover }}" alt="" loading="lazy">{% endif %}
             <span>{{ post.date | date: "%b %d, %Y" }}</span>
             <h3>{{ post.title }}</h3>
             {% if post.excerpt %}<p>{{ post.excerpt | strip_html | truncate: 95 }}</p>{% endif %}

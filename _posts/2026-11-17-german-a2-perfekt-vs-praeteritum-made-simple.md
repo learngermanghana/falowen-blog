@@ -4,14 +4,13 @@ title: "German A2: Perfekt vs Praeteritum Made Simple"
 date: 2026-11-17
 categories: ["German Grammar"]
 tags: ["falowen", "german", "ecosystem-campaign"]
-excerpt: "German A2: Perfekt vs Praeteritum Made Simple. Clear examples and practical guidance for German learners."
-description: "German A2: Perfekt vs Praeteritum Made Simple. Clear examples and practical guidance for German learners."
-image: /assets/img/blog-library/41-adjective-endings.svg
+excerpt: "Learn when to use Perfekt in conversation and Präteritum in written German, with six examples and a short A2 exercise."
+description: "Learn when to use Perfekt in conversation and Präteritum in written German, with six examples and a short A2 exercise."
+image: /assets/img/blog-library/44-past-tense.svg
+journal_cover: /assets/img/blog-library/44-past-tense.svg
 image_alt: "Falowen German learning: German A2: Perfekt vs Praeteritum Made Simple"
 permalink: /german-a2-perfekt-vs-praeteritum-made-simple/
 ---
-
-## German A2: Perfekt vs Präteritum Made Simple
 
 When learning German at the A2 level, one of the common challenges is understanding when to use **Perfekt** and when to use **Präteritum** to talk about the past. Both are past tenses, but they serve different functions in speech and writing. This article will clarify the differences between **Perfekt vs Präteritum German A2**, provide useful examples, and offer tips for practice.
 

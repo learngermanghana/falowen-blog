@@ -28,9 +28,7 @@
     var m = norm(c.dataset.metadata);
     switch (topic) {
       case 'german': case 'kiswahili': return c.dataset.language === topic;
-      case 'grammar': return /grammar|grammatik|dativ|akkusativ|accusative|verb.second|word order|satzbau|konnektor|connector/.test(m);
-      case 'vocabulary': return /vocab|wortschatz|greeting|expression|vokabel/.test(m);
-      case 'exam': return /exam|prufung|goethe|telc|test preparation/.test(m);
+      case 'grammar': case 'vocabulary': case 'exam': return c.dataset.topic === topic;
       case 'beginner': return /\b(a1|a2)\b|beginner/.test(m);
       case 'advanced': return /\b(b1|b2|c1|c2)\b|intermediate|advanced/.test(m);
       default: return true;
