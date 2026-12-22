@@ -36,6 +36,24 @@ class JournalBuild(unittest.TestCase):
         self.assertEqual(len(home.with_class("journal-feature")), 1)
         self.assertTrue(home.with_class("journal-feature")[0][1]["href"].endswith("/german-sentence-structure-verb-second/"))
 
+    def test_learning_paths_and_editorial_metadata(self):
+        home = Document(SITE / "index.html")
+        links = [attrs.get("href", "") for tag, attrs in home.tags if tag == "a"]
+        for topic in ("german", "kiswahili", "exam"):
+            self.assertGreaterEqual(links.count(f"/blogs/?topic={topic}"), 2)
+        cards = [attrs for _, attrs in home.with_attr("data-article-card")]
+        updates = [a for a in cards if "falowen now offers swahili" in a.get("data-metadata", "")]
+        self.assertEqual([(a["data-language"], a["data-topic"]) for a in updates], [("kiswahili", "general")])
+        tense = [a for a in cards if "german a2: perfekt vs praeteritum made simple" in a.get("data-metadata", "")]
+        self.assertEqual([a["data-topic"] for a in tense], ["grammar"])
+        examples = [a for a in cards if "mit, bei and zu explained with examples" in a.get("data-metadata", "")]
+        self.assertEqual([a["data-topic"] for a in examples], ["grammar"])
+        post = Document(SITE / "german-a2-perfekt-vs-praeteritum-made-simple/index.html")
+        hero = post.with_class("post-img")
+        self.assertEqual(len(hero), 1)
+        self.assertIn("44-past-tense.svg", hero[0][1]["src"])
+        self.assertNotIn("41-adjective-endings.svg", hero[0][1]["src"])
+
     def test_feature_article(self):
         doc = Document(SITE / "german-sentence-structure-verb-second/index.html")
         self.assertTrue(doc.with_class("journal-post-page"))

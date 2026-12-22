@@ -1,0 +1,8 @@
+{%- assign chosen_cover = include.post.journal_cover | default: '' -%}
+{%- if chosen_cover == '' -%}
+  {%- assign suggested_cover = include.post.image | default: '' -%}
+  {%- unless suggested_cover contains '/blog-library/' or suggested_cover contains 'source.unsplash.com' or suggested_cover contains 'unsplash.com/s/photos' -%}
+    {%- assign chosen_cover = suggested_cover -%}
+  {%- endunless -%}
+{%- endif -%}
+{{- chosen_cover -}}
